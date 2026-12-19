@@ -1,7 +1,7 @@
 (function(){
   var ctx=null,master=null,muted=false;
   var bmuted=false;try{muted=localStorage.getItem('cb-mute')==='1';bmuted=localStorage.getItem('cb-bgm-mute')==='1'}catch(e){}
-  function init(){if(ctx)return;var A=window.AudioContext||window.webkitAudioContext;if(!A)return;ctx=new A();master=ctx.createGain();master.gain.value=muted?0:.35;master.connect(ctx.destination)}
+  function init(){if(ctx)return;try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}var A=window.AudioContext||window.webkitAudioContext;if(!A)return;ctx=new A();master=ctx.createGain();master.gain.value=muted?0:.35;master.connect(ctx.destination)}
   function tone(f,t,d,type,v,f2){if(!ctx)return;var o=ctx.createOscillator(),g=ctx.createGain(),s=ctx.currentTime+(t||0);
     o.type=type||'square';o.frequency.setValueAtTime(f,s);if(f2)o.frequency.exponentialRampToValueAtTime(f2,s+d);
     g.gain.setValueAtTime(0,s);g.gain.linearRampToValueAtTime(v||.3,s+.005);g.gain.exponentialRampToValueAtTime(.001,s+d);
@@ -13,7 +13,7 @@
   function bplay(){if(!bgmEl)return;if(bmuted||bgmHold){bgmEl.pause();return}var p=bgmEl.play();if(p&&p.catch)p.catch(function(){})}
   window.addEventListener('storage',function(e){if(e.key==='cb-bgm-mute'){bmuted=e.newValue==='1';bplay();if(S.onMute)S.onMute();return}if(e.key!=='cb-mute')return;muted=e.newValue==='1';if(master)master.gain.value=muted?0:.35;bplay();if(S.onMute)S.onMute()});
   var S={
-    unlock:function(){init();if(ctx&&ctx.state==='suspended')ctx.resume();if(bgmEl&&bgmEl.paused)bplay()},
+    unlock:function(){init();if(ctx&&ctx.state!=='running'){ctx.resume();try{var sb=ctx.createBufferSource();sb.buffer=ctx.createBuffer(1,1,22050);sb.connect(ctx.destination);sb.start(0)}catch(e){}}if(bgmEl&&bgmEl.paused)bplay()},
     voice:function(src,v){if(muted)return;var a=new Audio(src);a.volume=v||.8;var p=a.play();if(p&&p.catch)p.catch(function(){})},
     bgm:function(src,v){bgmEl=new Audio(src);bgmEl.loop=true;bgmEl.volume=v||.3;bplay()},
     bgmHold:function(h){bgmHold=h;if(!h&&bgmEl)bgmEl.currentTime=bgmEl.currentTime;bplay()},
@@ -50,3 +50,4 @@
   };
   window.SFX=S;
 })();
+(function(){function u(){if(window.SFX&&SFX.unlock)SFX.unlock()}['touchend','pointerup','click','keydown'].forEach(function(t){document.addEventListener(t,u,{capture:true,passive:true})})})();

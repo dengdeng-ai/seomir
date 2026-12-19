@@ -276,7 +276,6 @@
 <script src="three.min.js"></script>
 <script src="lowpoly.js"></script>
 <script src="sfx.js"></script>
-<script src="ai.js"></script>
 <script>
 (function(){
   var $=function(id){return document.getElementById(id)};
@@ -713,7 +712,6 @@ TMI: 별명은 채소, 까마귀(마음에 들어함). 기타 이름은 김말�
 [출력 형식]
 첫 줄에 표정 하나만(smile, happy, wink, winksmile, frown, shy 중 정확히 하나, 다른 단어 금지), 둘째 줄에 대사(행동 묘사는 넣을 때만 괄호로). 다른 건 쓰지 않는다.`;
   var hist=[],busy=false,SAMPLE=null;
-  cbSample().then(function(s){if(s)SAMPLE=s});
   var IDLE=[['철학과 다니면 인생의 의미 알 줄 알았는데 아직 모르겠어요.','smile'],['오늘 하숙집 저녁 반찬 뭐였는지 알아요? 제가 좋아하는 거였어요!','happy'],['비둘기만 없으면 세상은 완벽할 텐데요.','frown'],['싸이 BGM 또 바꿨어요. 도토리가 남아나질 않아요.','winksmile']];
   function ask(t,silent){if(busy)return;if(!SAMPLE){var l=IDLE[Math.floor(Math.random()*IDLE.length)];say(l[0]);face(l[1]);return}
     busy=true;

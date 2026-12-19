@@ -202,7 +202,7 @@
   #scene.pop .hit{display:none}
 
   #talk{position:absolute;left:8px;top:476px;width:584px;height:68px;background:var(--d);border:1px solid var(--k);box-shadow:0 0 0 1px #fff;display:none;align-items:center;gap:8px;padding:0 12px 0 10px;z-index:3}
-  #talk{display:flex !important}
+  #talk{display:none !important}
   #tbtn{display:none !important}
   #lbtn{right:6px}
   #sim.hide{visibility:hidden}
@@ -374,7 +374,8 @@
   #say i.mv{font-style:normal;color:#B9B0DC;opacity:.75;margin:0 2px}#say i.mv.f{margin-left:0}
 #hcur{position:fixed;inset:0;z-index:9999;pointer-events:none}#hcur i{position:absolute;left:0;right:0;height:calc(100% / 12 + 1px);transform-origin:50% 0;background:linear-gradient(rgba(255,255,255,.35) 1px,transparent 1px) 0 0/24px 24px,linear-gradient(90deg,rgba(255,255,255,.35) 1px,transparent 1px) 0 0/24px 24px,var(--c,#E3DCF6)}#hcur.out i{animation:hcO .32s steps(6) both}@keyframes hcO{from{transform:scaleY(1)}to{transform:scaleY(0)}}
   .tbar .bx::before,.tbar .bx::after,.tbar .x::before,.tbar .x::after{content:none!important}.tbar .bx,.tbar .x{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 7' shape-rendering='crispEdges' fill='%232B1E3F'%3E%3Crect x='0' y='0' width='2' height='1'/%3E%3Crect x='6' y='0' width='2' height='1'/%3E%3Crect x='1' y='1' width='2' height='1'/%3E%3Crect x='5' y='1' width='2' height='1'/%3E%3Crect x='2' y='2' width='2' height='1'/%3E%3Crect x='4' y='2' width='2' height='1'/%3E%3Crect x='3' y='3' width='2' height='1'/%3E%3Crect x='3' y='3' width='2' height='1'/%3E%3Crect x='4' y='4' width='2' height='1'/%3E%3Crect x='2' y='4' width='2' height='1'/%3E%3Crect x='5' y='5' width='2' height='1'/%3E%3Crect x='1' y='5' width='2' height='1'/%3E%3Crect x='6' y='6' width='2' height='1'/%3E%3Crect x='0' y='6' width='2' height='1'/%3E%3C/svg%3E")!important;background-repeat:no-repeat!important;background-position:center!important;background-size:8px 7px!important;image-rendering:pixelated}
-  .rows li{padding:4px 0}#pop{height:336px}body.m #pop{height:312px}#pop.lk,body.m #pop.lk{height:150px;width:262px;left:12px;top:14px}body.m #pop.lk{left:12px;top:174px}
+  .rows li{padding:4px 0}#pop{height:336px}body.m #pop{height:384px}#pop.lk,body.m #pop.lk{height:150px;width:262px;left:12px;top:14px}body.m #pop.lk{left:12px;top:174px}
+  #scene,body.m #scene{height:516px}
 </style>
 <style>img,canvas{-webkit-user-drag:none;-webkit-touch-callout:none}</style></head>
 <body><script>document.addEventListener('contextmenu',function(e){e.preventDefault()});document.addEventListener('dragstart',function(e){e.preventDefault()});</script>
@@ -456,7 +457,6 @@
 <script src="three.min.js"></script>
 <script src="lowpoly.js"></script>
 <script src="sfx.js"></script>
-<script src="ai.js"></script>
 <script>
 (function(){
   var $=function(id){return document.getElementById(id)};
@@ -597,7 +597,6 @@ TMI: 별명은 채소, 까마귀(마음에 들어함). 기타 이름은 김말�
 [출력 형식]
 첫 줄에 표정 하나만(smile, happy, wink, winksmile, frown, shy 중 정확히 하나, 다른 단어 금지), 둘째 줄에 대사(행동 묘사는 넣을 때만 괄호로). 다른 건 쓰지 않는다.`;
   var hist=[],busy=false,SAMPLE=null;
-  cbSample().then(function(s){if(!s)return;SAMPLE=s;$('talk').classList.add('on');$('tbtn').classList.add('on')});
   document.querySelector('#main>.tbar .bx').onclick=function(){try{SFX.blip()}catch(e){}setTimeout(function(){location.href='index.html'},120)};
   addEventListener('keydown',function(e){var a=document.activeElement;if(e.ctrlKey||e.metaKey||e.altKey||(a&&/INPUT|TEXTAREA/.test(a.tagName)))return;if(e.key.length===1||e.key==='Process'){$('tin').focus()}});
   var IDLE=['오늘 학교에서 비둘기 떼 만난 얘기 해줄까요?','헐 근데 저 오늘 정수리 뿌리 올라온 거 보여요?','김말이 한 곡 쳐줄까요? 코드는 F밖에 못 잡지만요!','지금 싸이 BGM 뭐로 바꿀지 고민 중이에요.'];
